@@ -16,12 +16,11 @@ add_executable(test_${TEST_NAME}
   test.cpp
   )
 
-ament_target_dependencies(test_${TEST_NAME}
-  rclcpp
-  mrs_lib
-  mrs_msgs
-  mrs_uav_testing
-  backward_ros
+target_link_libraries(test_${TEST_NAME}
+  rclcpp::rclcpp
+  mrs_lib::mrs_lib
+  ${mrs_msgs_TARGETS}
+  mrs_uav_testing::mrs_uav_testing
   )
 
 install(TARGETS
