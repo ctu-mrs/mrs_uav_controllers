@@ -64,14 +64,7 @@ include_directories(
   ${rclcpp_INCLUDE_DIRS}
 )
 
-# MPC Controller
-
-add_library(MrsUavControllers_MpcController SHARED
-  src/mpc_controller.cpp
-  src/common.cpp
-  )
-
-target_link_libraries(MrsUavControllers_MpcController
+set(TARGET_DEPENDENCIES
   rclcpp::rclcpp
   rclcpp_components::component
   ${mrs_msgs_TARGETS}
@@ -83,6 +76,17 @@ target_link_libraries(MrsUavControllers_MpcController
   Eigen3::Eigen
   ${mrs_mpc_solvers_TARGETS}
   mrs_uav_testing::mrs_uav_testing
+)
+
+# MPC Controller
+
+add_library(MrsUavControllers_MpcController SHARED
+  src/mpc_controller.cpp
+  src/common.cpp
+  )
+
+target_link_libraries(MrsUavControllers_MpcController
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavControllers_MpcController PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -95,17 +99,7 @@ add_library(MrsUavControllers_Se3Controller SHARED
   )
 
 target_link_libraries(MrsUavControllers_Se3Controller
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
-  mrs_uav_testing::mrs_uav_testing
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavControllers_Se3Controller PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -118,17 +112,7 @@ add_library(MrsUavControllers_FailsafeController SHARED
   )
 
 target_link_libraries(MrsUavControllers_FailsafeController
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  ${mrs_mpc_solvers_TARGETS}
-  mrs_uav_testing::mrs_uav_testing
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavControllers_FailsafeController PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
@@ -141,16 +125,7 @@ add_library(MrsUavControllers_MidairActivationController SHARED
   )
 
 target_link_libraries(MrsUavControllers_MidairActivationController
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${mrs_msgs_TARGETS}
-  mrs_lib::mrs_lib
-  pluginlib::pluginlib
-  ${geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  mrs_uav_managers::mrs_uav_managers
-  Eigen3::Eigen
-  mrs_uav_testing::mrs_uav_testing
+  ${TARGET_DEPENDENCIES}
   )
 
 target_compile_definitions(MrsUavControllers_MidairActivationController PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})

@@ -22,10 +22,7 @@ add_executable(test_${TEST_NAME}
   )
 
 target_link_libraries(test_${TEST_NAME}
-  rclcpp::rclcpp
-  mrs_lib::mrs_lib
-  ${mrs_msgs_TARGETS}
-  mrs_uav_testing::mrs_uav_testing
+  ${TEST_TARGET_DEPENDENCIES}
   )
 
 install(TARGETS
